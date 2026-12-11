@@ -1,7 +1,7 @@
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-from langchain_openai import ChatOpenAI
-from langchain_ollama import ChatOllama
+from langchain_openai import AzureChatOpenAI
+# from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -31,7 +31,12 @@ Musk's political activities, views, and statements have made him a polarizing fi
     )
 
     # llm = ChatOllama(temperature=0, model="gemma3:270m")
-    llm = ChatOpenAI(temperature=0, model="gpt-6.2-sol")
+    # llm = ChatOpenAI(temperature=0, model="gpt-6.2-sol")
+    llm = AzureChatOpenAI(
+    temperature=0,
+    azure_deployment="gpt-4.1",  # e.g., "gpt-4.1"
+    # api_version="2024-12-01-preview",       # Optional if set in .env as OPENAI_API_VERSION
+)
     chain = summary_prompt_template | llm
 
     response = chain.invoke(input={"information": information})
